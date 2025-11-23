@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัวเอง - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #667eea;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 10px;
+            min-width: 100px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .skill-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .skill-level {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .experience-item, .education-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:hover, .education-item:hover {
+            transform: translateX(10px);
+        }
+
+        .item-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .item-date {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="1.webp" alt="รูปโปรไฟล์" class="profile-img">
+            <h1>นายณรงค์ศักดิ์ เรืองศรี</h1>
+            <p class="subtitle">Narongsak Rueangsi</p>
+            <p>นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยพะเยา</p>
+        </header>
+
+        <div class="section">
+            <h2>📋 เกี่ยวกับฉัน</h2>
+            <div class="about-content">
+                <div>
+                    <div class="info-item">
+                        <span class="info-label">ชื่อเล่น:</span>
+                        <span>กีต้าร์ (Guitar)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">อายุ:</span>
+                        <span>20 ปี</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">ที่อยู่:</span>
+                        <span>503 หมู่ 4 ต.คุ้งสำเภา อ.มโนรมย์ จ.ชัยนาท 17110</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-item">
+                        <span class="info-label">อีเมล:</span>
+                        <span>Guitarflok@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">โทร:</span>
+                        <span>061-595-8505</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">งานอดิเรก:</span>
+                        <span>เล่นเกม, ศึกษาหุ้น, ดูยูทูป</span>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; line-height: 1.8;">
+                สวัสดีครับ ผมณรงค์ศักดิ์ เรืองศรี หรือเรียกว่า กีต้าร์ ปัจจุบันเป็นนักศึกษาสาขาวิทยาการคอมพิวเตอร์ 
+                คณะเทคโนโลยีสารสนเทศและการสื่อสาร มหาวิทยาลัยพะเยา มีความสนใจในด้านเทคโนโลยีและการพัฒนาซอฟต์แวร์ 
+                ชอบเรียนรู้สิ่งใหม่ๆ โดยเฉพาะในยุคดิจิทัล นอกจากนี้ยังสนใจเรื่องการลงทุนในตลาดหุ้นและการวิเคราะห์ข้อมูล 
+                มีความกระตือรือร้นในการพัฒนาตนเองและมุ่งมั่นที่จะนำความรู้ไปประยุกต์ใช้ในอนาคต
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>💼 ทักษะ</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-name">วิทยาการคอมพิวเตอร์</div>
+                    <div class="skill-level">กำลังศึกษา</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">การวิเคราะห์หุ้น</div>
+                    <div class="skill-level">ระดับ: เบื้องต้น</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">การแก้ปัญหา</div>
+                    <div class="skill-level">ระดับ: ดี</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">การทำงานเป็นทีม</div>
+                    <div class="skill-level">ระดับ: ดี</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">การเรียนรู้ด้วยตนเอง</div>
+                    <div class="skill-level">ระดับ: ปานกลาง</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">เทคโนโลยีสารสนเทศ</div>
+                    <div class="skill-level">ระดับ: ดี</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎓 การศึกษา</h2>
+            <div class="education-item">
+                <div class="item-title">ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์</div>
+                <div class="item-subtitle">คณะเทคโนโลยีสารสนเทศและการสื่อสาร มหาวิทยาลัยพะเยา</div>
+                <div class="item-date">กำลังศึกษา</div>
+                <p>มุ่งมั่นพัฒนาความรู้ด้านเทคโนโลยีและการเขียนโปรแกรม</p>
+            </div>
+            <div class="education-item">
+                <div class="item-title">มัธยมศึกษาตอนปลาย</div>
+                <div class="item-subtitle">โรงเรียนชัยนาทพิทยาคม</div>
+                <div class="item-date">สำเร็จการศึกษา</div>
+                <p>หลักสูตรวิทยาศาสตร์และคณิตศาสตร์</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📞 ติดต่อฉัน</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div><strong>อีเมล</strong></div>
+                    <div>Guitarflok@gmail.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div><strong>โทรศัพท์</strong></div>
+                    <div>061-595-8505</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📘</div>
+                    <div><strong>Facebook</strong></div>
+                    <div>Narongsak Rueangsi</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📷</div>
+                    <div><strong>Instagram</strong></div>
+                    <div>@tar_nazz</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
